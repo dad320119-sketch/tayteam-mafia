@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Мафия TayTeam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0f0f13;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:12px;overflow-x:hidden}
+.c{background:#191922;border-radius:16px;padding:16px;width:100%;max-width:420px;text-align:center;border:1px solid #2a2a38}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}
+.coin{background:#252532;padding:6px 11px;border-radius:10px;font-weight:bold;color:#ffd54f;font-size:13px;border:1px solid #3a3a4d}
+.sbtn{background:#ff5252;color:#fff;border:none;padding:6px 12px;border-radius:10px;font-weight:bold;font-size:13px}
+h1{font-size:24px;margin-bottom:4px;color:#ff5252;letter-spacing:1px}
+.sub{font-size:12px;color:#888;margin-bottom:12px}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#242430;color:#fff;font-size:15px;margin-bottom:9px;text-align:center}
+.r{display:flex;gap:8px;margin-bottom:9px}
+.t{flex:1;padding:9px;border-radius:10px;border:1px solid #333;background:#242430;color:#aaa;font-size:12px;font-weight:bold}
+.t.a{border-color:#ff5252;background:rgba(255,82,82,.15);color:#ff5252}
+.b{width:100%;padding:13px;border-radius:10px;border:none;background:#ff5252;color:#fff;font-weight:bold;font-size:15px;margin-bottom:9px}
+.sc{background:#2979ff;padding:11px}
+.lb{margin-top:8px;border-top:1px solid #2d2d3d;padding-top:9px;text-align:left}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:13px;font-weight:bold;color:#ffd54f}
+.rb{background:#2d2d3d;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:11px}
+.ri{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:9px 11px;border-radius:10px;margin-bottom:7px;font-size:13px;font-weight:bold}
+.jm{background:#00e676;color:#000;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;font-size:12px}
+.em{font-size:13px;color:#777;text-align:center;padding:8px 0}
+#sh,#gm{display:none}
+.si{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:10px;border-radius:10px;margin-bottom:8px;text-align:left;gap:8px}
+.sb{background:#ffd54f;color:#000;border:none;padding:7px 12px;border-radius:8px;font-weight:bold;font-size:12px;white-space:nowrap}
+.hbar{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:12px}
+.rcd{background:#333;padding:4px 8px;border-radius:6px;color:#00e676;font-weight:bold;user-select:all}
+.ex{background:#ff5252;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-weight:bold;font-size:11px}
+.rolebox{background:#252532;border:1px solid #3a3a4d;padding:10px;border-radius:12px;margin-bottom:8px}
+.rtitle{font-size:16px;font-weight:bold;color:#ffd54f}
+.rdesc{font-size:12px;color:#bbb;margin-top:3px}
+.phase{font-size:15px;font-weight:bold;padding:8px;border-radius:10px;margin-bottom:8px;background:#22222e;color:#00e676}
+.phase.night{background:#121326;color:#7c4dff;border:1px solid #311b92}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.pcard{background:#22222e;border:1px solid #333;border-radius:10px;padding:8px;text-align:left;font-size:12px;position:relative}
+.pcard.dead{opacity:.45;text-decoration:line-through;border-color:#555}
+.pcard.sel{border-color:#ff5252;background:rgba(255,82,82,.15)}
+.abtn{width:100%;margin-top:5px;padding:5px;border:none;border-radius:6px;background:#ff5252;color:#fff;font-weight:bold;font-size:11px}
+.perks{display:flex;gap:5px;margin-bottom:8px;overflow-x:auto}
+.pkb{flex:1;background:#252532;border:1px solid #444;color:#ffd54f;padding:6px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap}
+.pkb.act{border-color:#00e676;background:rgba(0,230,118,.15);color:#00e676}
+.chat{background:#14141c;border:1px solid #2a2a38;border-radius:10px;height:140px;overflow-y:auto;padding:8px;text-align:left;font-size:12px;margin-bottom:7px;display:flex;flex-direction:column;gap:4px}
+.msg{background:#22222e;padding:5px 8px;border-radius:8px;word-break:break-word}
+.msg.sys{background:rgba(255,213,79,.12);color:#ffd54f;font-weight:bold;text-align:center}
+.msg.maf{background:rgba(255,82,82,.15);border-left:3px solid #ff5252}
+.crow{display:flex;gap:6px}
+.crow input{margin-bottom:0;text-align:left;padding:9px;font-size:13px}
+.crow button{background:#00e676;color:#000;border:none;padding:0 14px;border-radius:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="c" id="mn">
+<div class="tnav"><div class="coin">🪙 <span id="c1">100</span></div><button class="sbtn" onclick="openShop()">🛒 Способности</button></div>
+<h1>МАФИЯ TAYTEAM</h1>
+<div class="sub">Клубная арена 4–15 игроков</div>
+<input id="nk" placeholder="Ваш ник в игре" maxlength="16" oninput="saveN()">
+<div class="r">
+<button class="t a" id="b1" onclick="sp(1)">Публичная</button>
+<button class="t" id="b0" onclick="sp(0)">Частная (код)</button>
+</div>
+<button class="b" id="bc" onclick="createRoom()">Создать стол</button>
+<div class="lb">
+<div class="lh"><span>ОТКРЫТЫЕ СТОЛЫ</span><button class="rb" onclick="loadLobby()">Обновить</button></div>
+<div id="ll"><div class="em">Загрузка...</div></div>
+</div>
+<div style="margin-top:8px;display:flex;gap:6px">
+<input id="ci" placeholder="Код комнаты" style="margin:0">
+<button class="jm" style="padding:0 14px" onclick="joinRoom(document.getElementById('ci').value)">Войти</button>
+</div>
+</div>
+<div class="c" id="sh">
+<div class="tnav"><div class="coin">🪙 <span id="c2">100</span></div><button class="rb" onclick="closeShop()">← Назад</button></div>
+<h2 style="margin-bottom:10px;color:#ffd54f">Магазин способностей</h2>
+<div id="slist"></div>
+</div>
+<div class="c" id="gm">
+<div class="hbar"><span id="pcnt">Игроков: 1/15</span><span class="rcd" id="rcd">----</span><button class="ex" onclick="leaveGame()">Выйти</button></div>
+<div class="rolebox" id="rbox"><div class="rtitle" id="rtitle">Ожидание игроков...</div><div class="rdesc" id="rdesc">Минимум 4 игрока для старта</div></div>
+<div class="phase" id="phbar">Лобби комнаты</div>
+<button class="b" id="startBtn" style="display:none;background:#00e676;color:#000" onclick="startGame()">Начать игру</button>
+<div class="perks" id="pkbar" style="display:none"></div>
+<div class="plist" id="plist"></div>
+<div class="chat" id="chat"></div>
+<div class="crow"><input id="cmsg" placeholder="Сообщение в чат..." maxlength="120"><button onclick="sendChat()">➤</button></div>
+</div>
+<script>
+const K="$2a$10$HCiVfHbQ6Xos3ulpcq8UjObbt2UDTEKY04h2AuKpIjnT8TxZ0.Jdm",U="https://"+"api.jsonbin.io"+"/v3/b";
+const ROLES={maf:"Мафия 🔫",lov:"Любовница 💋",com:"Комиссар 🕵️",doc:"Доктор 💉",cit:"Мирный житель 🧑"};
+const RDESC={maf:"Ночью устраняйте мирных. Мафия видит своих.",lov:"Ночью блокируйте игрока — он пропустит ход и суд.",com:"Ночью проверяйте игрока, чтобы узнать его роль.",doc:"Ночью лечите игрока от выстрела мафии.",cit:"Вычисляйте мафию днём и голосуйте на суде."};
+const SHOP=[{id:"vest",n:"🛡 Бронежилет",d:"Спасёт от пули мафии ночью",p:80},{id:"dbl",n:"⚖️ Двойной голос",d:"Ваш голос днём считается за 2",p:100},{id:"scan",n:"🔍 Детектор лжи",d:"Сразу покажет роль выбранного игрока",p:120}];
+let pub=1,bid="",nk="",myId="u_"+Math.random().toString(36).slice(2,8),lid="",tm=null,rm=null,isHost=0,selTarget="",actPerk="",lastChatLen=0;
+let coins=parseInt(localStorage.getItem("mf_c")||"100");
+let inv=JSON.parse(localStorage.getItem("mf_inv")||'{"vest":0,"dbl":0,"scan":0}');
+let sn=localStorage.getItem("mf_nk")||"";if(sn)document.getElementById("nk").value=sn;
+function saveN(){let v=document.getElementById("nk").value.trim();if(v)localStorage.setItem("mf_nk",v)}
+function updCoins(add){coins=Math.max(0,coins+add);localStorage.setItem("mf_c",coins);document.getElementById("c1").innerText=coins;document.getElementById("c2").innerText=coins}
+updCoins(0);
+function sp(v){pub=v;document.getElementById("b1").className=v?"t a":"t";document.getElementById("b0").className=!v?"t a":"t"}
+function openShop(){document.getElementById("mn").style.display="none";document.getElementById("sh").style.display="block";renderShop()}
+function closeShop(){document.getElementById("sh").style.display="none";document.getElementById("mn").style.display="block"}
+function renderShop(){
+let el=document.getElementById("slist");el.innerHTML="";
+SHOP.forEach(s=>{
+let d=document.createElement("div");d.className="si";
+d.innerHTML='<div><b>'+s.n+'</b> (есть: '+(inv[s.id]||0)+')<div style="font-size:11px;color:#999">'+s.d+'</div></div><button class="sb" onclick="buyPerk(\''+s.id+'\','+s.p+')">'+s.p+' 🪙</button>';
+el.appendChild(d);
+});
+}
+function buyPerk(id,p){
+if(coins<p)return alert("Не хватает монет! Побеждай в матчах");
+updCoins(-p);inv[id]=(inv[id]||0)+1;localStorage.setItem("mf_inv",JSON.stringify(inv));renderShop();
+}
+async function getLobby(){
+if(lid)return lid;let s=localStorage.getItem("mf_lid");if(s){lid=s;return lid}
+let r=await fetch("https://"+"api.jsonbin.io"+"/v3/c/uncategorized/bins",{headers:{"X-Master-Key":K}}),l=await r.json();
+if(Array.isArray(l)){let f=l.find(x=>x.snippetMeta&&x.snippetMeta.name==="MF_LOBBY");if(f){lid=f.record;localStorage.setItem("mf_lid",lid);return lid}}
+let c=await fetch(U,{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":K,"X-Bin-Name":"MF_LOBBY","X-Bin-Private":"false"},body:JSON.stringify({r:[]})}),j=await c.json();
+lid=j.metadata.id;localStorage.setItem("mf_lid",lid);return lid;
+}
+async function loadLobby(){
+let el=document.getElementById("ll");el.innerHTML='<div class="em">Загрузка...</div>';
+try{
+let id=await getLobby(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let rms=((j.record&&j.record.r)||[]).filter(x=>(Date.now()-x.t)<24e5);
+if(!rms.length){el.innerHTML='<div class="em">Открытых столов пока нет</div>';return}
+el.innerHTML="";rms.forEach(x=>{let d=document.createElement("div");d.className="ri";d.innerHTML='<span>'+x.h+' ('+x.cnt+'/15)</span><button class="jm" onclick="joinRoom(\''+x.i+'\')">Войти</button>';el.appendChild(d)});
+}catch(e){el.innerHTML='<div class="em">Ошибка сети</div>'}
+}
+async function updLobby(addId,host,cnt,delId){
+try{
+let id=await getLobby(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let rms=((j.record&&j.record.r)||[]).filter(x=>(Date.now()-x.t)<24e5&&x.i!==(delId||bid));
+if(addId)rms.unshift({i:addId,h:host,cnt:cnt||1,t:Date.now()});
+await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify({r:rms})});
+}catch(e){}
+}
+async function createRoom(){
+let raw=document.getElementById("nk").value.trim();if(raw)localStorage.setItem("mf_nk",raw);
+nk=raw||"Игрок 1";document.getElementById("bc").innerText="Создание...";
+try{
+isHost=1;selTarget="";actPerk="";lastChatLen=0;
+rm={pub:pub,st:"wait",ph:"day",rnd:0,tEnd:0,pl:[{id:myId,n:nk,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0}],chat:[{w:"СИСТЕМА",t:"Комната создана. Ждём 4–15 игроков!",sys:1}]};
+let r=await fetch(U,{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":K,"X-Bin-Private":"false"},body:JSON.stringify(rm)}),j=await r.json();
+if(!r.ok)throw new Error(j.message||"Ошибка");bid=j.metadata.id;if(pub)await updLobby(bid,nk,1);enterRoom();
+}catch(e){alert("Ошибка: "+e.message);document.getElementById("bc").innerText="Создать стол"}
+}
+async function joinRoom(tid){
+let raw=document.getElementById("nk").value.trim();if(raw)localStorage.setItem("mf_nk",raw);
+nk=raw||"Игрок";bid=(tid||"").trim();if(!bid)return alert("Введите код!");
+try{
+let r=await fetch(U+"/"+bid+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();if(!r.ok)throw new Error("Комната не найдена");
+let d=j.record;if(d.st!=="wait")return alert("Игра уже началась или закрыта!");if(d.pl.length>=15)return alert("Стол заполнен (15/15)!");
+isHost=0;selTarget="";actPerk="";lastChatLen=0;
+d.pl.push({id:myId,n:nk,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0});
+d.chat.push({w:"СИСТЕМА",t:nk+" вошёл за стол!",sys:1});
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});
+if(d.pub)await updLobby(bid,d.pl[0].n,d.pl.length);enterRoom();
+}catch(e){alert("Ошибка: "+e.message)}
+}
+function enterRoom(){
+document.getElementById("mn").style.display="none";document.getElementById("gm").style.display="block";
+document.getElementById("rcd").innerText=pub?"ЛОББИ":bid;syncRoom();tm=setInterval(syncRoom,2000);
+}
+async function leaveGame(){
+if(tm)clearInterval(tm);
+if(bid&&rm){
+try{
+let r=await fetch(U+"/"+bid+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json(),d=j.record;
+if(d.st==="wait"){
+d.pl=d.pl.filter(x=>x.id!==myId);
+if(!d.pl.length){if(d.pub)await updLobby(null,null,0,bid)}
+else{d.chat.push({w:"СИСТЕМА",t:nk+" вышел из лобби",sys:1});await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});if(d.pub)await updLobby(bid,d.pl[0].n,d.pl.length)}
+}else{
+let me=d.pl.find(x=>x.id===myId);if(me&&me.alive){me.alive=0;d.chat.push({w:"СИСТЕМА",t:nk+" покинул игру!",sys:1});await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)})}
+}
+}catch(e){}
+}
+bid="";rm=null;isHost=0;document.getElementById("bc").innerText="Создать стол";
+document.getElementById("gm").style.display="none";document.getElementById("mn").style.display="block";loadLobby();
+}
+async function startGame(){
+if(!rm||rm.pl.length<4)return alert("Нужно минимум 4 игрока!");
+let n=rm.pl.length,roles=[];
+let mCnt=n>=11?3:n>=7?2:1;
+for(let i=0;i<mCnt;i++)roles.push("maf");
+roles.push("com");roles.push("doc");if(n>=5)roles.push("lov");
+while(roles.length<n)roles.push("cit");
+roles.sort(()=>Math.random()-0.5);
+rm.pl.forEach((p,i)=>{p.r=roles[i];p.alive=1;p.afk=0;p.act=""});
+rm.st="play";rm.ph="night";rm.rnd=1;rm.tEnd=Date.now()+35000;
+rm.chat.push({w:"СИСТЕМА",t:"Ночь 1 наступила! Город засыпает...",sys:1});
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
+if(rm.pub)await updLobby(null,null,0,bid);syncRoom();
+}
+function renderPerks(me){
+let el=document.getElementById("pkbar");
+if(!me||!me.alive||rm.st!=="play"){el.style.display="none";return}
+el.style.display="flex";el.innerHTML="";
+SHOP.forEach(s=>{
+let cnt=inv[s.id]||0;if(cnt>0){
+let b=document.createElement("button");b.className="pkb"+(actPerk===s.id?" act":"");
+b.innerText=s.n+" ("+cnt+")";b.onclick=()=>usePerk(s.id);el.appendChild(b);
+}
+});
+}
+async function usePerk(id){
+let me=rm.pl.find(x=>x.id===myId);if(!me||!me.alive)return;
+if(id==="vest"){
+if(me.vest)return alert("Бронежилет уже надет на эту ночь!");
+inv.vest--;localStorage.setItem("mf_inv",JSON.stringify(inv));me.vest=1;
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
+alert("🛡 Бронежилет надет! Он защитит вас от выстрела.");syncRoom();
+}else if(id==="dbl"){
+if(rm.ph!=="day")return alert("Двойной голос можно включить только Днём!");
+actPerk=(actPerk==="dbl"?"":"dbl");renderPerks(me);
+}else if(id==="scan"){
+actPerk=(actPerk==="scan"?"":"scan");alert("Нажмите «Выбрать» на любом игроке, чтобы просканировать его роль!");renderPerks(me);
+}
+}
+async function doAction(tid){
+let me=rm.pl.find(x=>x.id===myId);if(!me||!me.alive||rm.st!=="play")return;
+if(actPerk==="scan"){
+let t=rm.pl.find(x=>x.id===tid);if(!t)return;
+inv.scan--;localStorage.setItem("mf_inv",JSON.stringify(inv));actPerk="";
+alert("🔍 Детектор лжи: "+t.n+" — "+ROLES[t.r]);renderPerks(me);return;
+}
+if(rm.ph==="night"&&me.r==="cit")return;
+if(rm.ph==="night"&&me.r==="doc"&&tid===myId&&me.healSelf)return alert("Себя можно лечить только 1 раз за игру!");
+if(rm.ph==="night"&&me.r==="doc"&&tid===myId)me.healSelf=1;
+let val=(rm.ph==="day"&&actPerk==="dbl")?tid+"|2":tid;
+if(rm.ph==="day"&&actPerk==="dbl"){inv.dbl--;localStorage.setItem("mf_inv",JSON.stringify(inv));actPerk=""}
+me.act=val;selTarget=tid;
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
+syncRoom();
+}
+async function resolvePhase(d){
+let alive=d.pl.filter(x=>x.alive);
+if(d.ph==="night"){
+alive.forEach(p=>{if(["maf","com","doc","lov"].includes(p.r)&&!p.act)p.afk=(p.afk||0)+1;else if(p.act)p.afk=0});
+alive.forEach(p=>{if(p.alive&&p.afk>=3){p.alive=0;d.chat.push({w:"СИСТЕМА",t:p.n+" кикнут за АФК!",sys:1})}});
+let lov=d.pl.find(x=>x.alive&&x.r==="lov"),blk=lov?lov.act:"";
+let com=d.pl.find(x=>x.alive&&x.r==="com");
+if(com&&com.act&&com.id!==blk){let trg=d.pl.find(x=>x.id===com.act);if(trg)d.chat.push({w:"КОМИССАР",t:"Проверка "+trg.n+": "+(trg.r==="maf"?"МАФИЯ!":"Мирный"),to:com.id})}
+let doc=d.pl.find(x=>x.alive&&x.r==="doc"),healed=(doc&&doc.id!==blk)?doc.act:"";
+let mafs=d.pl.filter(x=>x.alive&&x.r==="maf"&&x.id!==blk&&x.act);
+let killId=mafs.length?mafs[0].act:"";
+if(killId){
+let victim=d.pl.find(x=>x.id===killId);
+if(victim&&victim.alive){
+if(victim.id===healed)d.chat.push({w:"СИСТЕМА",t:"Утро: мафия стреляла, но Доктор спас жертву!",sys:1});
+else if(victim.vest){victim.vest=0;d.chat.push({w:"СИСТЕМА",t:"Утро: пуля попала в бронежилет "+victim.n+"!",sys:1})}
+else{victim.alive=0;d.chat.push({w:"СИСТЕМА",t:"Утро: этой ночью мафия устранила "+victim.n+" ("+ROLES[victim.r]+")",sys:1})}
+}
+}else d.chat.push({w:"СИСТЕМА",t:"Утро: ночь прошла спокойно, никто не погиб.",sys:1});
+d.pl.forEach(p=>{p.act="";p.blk=(p.id===blk?1:0)});
+d.ph="day";d.tEnd=Date.now()+55000;
+}else{
+alive.forEach(p=>{if(!p.blk&&!p.act)p.afk=(p.afk||0)+1;else if(p.act)p.afk=0});
+alive.forEach(p=>{if(p.alive&&p.afk>=3){p.alive=0;d.chat.push({w:"СИСТЕМА",t:p.n+" кикнут за АФК!",sys:1})}});
+let votes={};
+d.pl.filter(x=>x.alive&&!x.blk&&x.act).forEach(p=>{let pts=p.act.split("|"),tid=pts[0],w=parseInt(pts[1]||"1");votes[tid]=(votes[tid]||0)+w});
+let maxV=0,outId="";for(let k in votes){if(votes[k]>maxV){maxV=votes[k];outId=k}}
+if(outId&&maxV>0){let outP=d.pl.find(x=>x.id===outId);if(outP){outP.alive=0;d.chat.push({w:"СИСТЕМА",t:"Суд города: большинством голосов казнён "+outP.n+" ("+ROLES[outP.r]+")",sys:1})}}
+else d.chat.push({w:"СИСТЕМА",t:"Суд города: жители никого не казнили.",sys:1});
+d.pl.forEach(p=>{p.act="";p.blk=0});
+d.ph="night";d.rnd++;d.tEnd=Date.now()+35000;
+d.chat.push({w:"СИСТЕМА",t:"Ночь "+d.rnd+" наступила...",sys:1});
+}
+let alMaf=d.pl.filter(x=>x.alive&&x.r==="maf").length,alCit=d.pl.filter(x=>x.alive&&x.r!=="maf").length;
+if(alMaf===0){d.st="end";d.win="cit";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МИРНЫХ ЖИТЕЛЕЙ!",sys:1})}
+else if(alMaf>=alCit){d.st="end";d.win="maf";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МАФИИ!",sys:1})}
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});
+}
+async function syncRoom(){
+if(!bid)return;
+try{
+let r=await fetch(U+"/"+bid+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();if(!r.ok)return;
+let d=j.record;rm=d;
+if(d.pl.length&&d.pl[0].id===myId)isHost=1;
+document.getElementById("pcnt").innerText="Игроков: "+d.pl.length+"/15";
+let me=d.pl.find(x=>x.id===myId);
+document.getElementById("startBtn").style.display=(isHost&&d.st==="wait"&&d.pl.length>=4)?"block":"none";
+let rb=document.getElementById("rtitle"),rd=document.getElementById("rdesc"),pb=document.getElementById("phbar");
+if(d.st==="wait"){
+rb.innerText="Ожидание игроков ("+d.pl.length+"/15)";rd.innerText=isHost?"Когда все зайдут (от 4 чел.), нажмите «Начать игру»":"Ждём, пока создатель запустит матч";
+pb.className="phase";pb.innerText="Сбор за столом...";
+}else if(d.st==="play"){
+rb.innerText="Ваша роль: "+ROLES[me.r]+(me.alive?"":" (Вы выбыли)");rd.innerText=RDESC[me.r];
+let rem=Math.max(0,Math.ceil((d.tEnd-Date.now())/1000));
+pb.className=d.ph==="night"?"phase night":"phase";
+pb.innerText=(d.ph==="night"?"🌙 НОЧЬ "+d.rnd:"☀️ ДЕНЬ "+d.rnd)+" • "+rem+"с";
+if(isHost&&rem<=0){await resolvePhase(d);return}
+}else if(d.st==="end"){
+let iWon=(d.win==="maf"&&me.r==="maf")||(d.win==="cit"&&me.r!=="maf");
+rb.innerText=d.win==="maf"?"ПОБЕДИЛА МАФИЯ!":"ПОБЕДИЛИ МИРНЫЕ!";rd.innerText=iWon?"Ваша команда победила!":"В следующий раз повезёт!";
+pb.className="phase";pb.innerText="Игра окончена";
+if(!d.paid){d.paid=1;if(iWon){let g=rnd(30,50);updCoins(g);alert("Победа! Награда: +"+g+" 🪙")}}
+}
+renderPerks(me);
+let plEl=document.getElementById("plist");plEl.innerHTML="";
+d.pl.forEach(p=>{
+let card=document.createElement("div");card.className="pcard"+(p.alive?"":" dead")+(selTarget===p.id?" sel":"");
+let tag=(d.st==="end"||!p.alive)?ROLES[p.r]:(me&&me.r==="maf"&&p.r==="maf"?"Союзник 🔫":"");
+let canAct=d.st==="play"&&me&&me.alive&&p.alive&&!me.blk&&(actPerk==="scan"||(d.ph==="day"&&p.id!==myId)||(d.ph==="night"&&((me.r==="maf"&&p.r!=="maf")||(me.r==="com"&&p.id!==myId)||(me.r==="doc")||(me.r==="lov"&&p.id!==myId))));
+card.innerHTML='<b>'+p.n+'</b>'+(p.id===myId?' (Вы)':'')+'<div style="font-size:10px;color:#ffd54f">'+tag+'</div>'+(canAct?'<button class="abtn" onclick="doAction(\''+p.id+'\')">'+(me.act&&me.act.startsWith(p.id)?'Выбрано ✓':'Выбрать')+'</button>':'');
+plEl.appendChild(card);
+});
+let ch=document.getElementById("chat");
+if(d.chat.length!==lastChatLen){
+lastChatLen=d.chat.length;ch.innerHTML="";
+d.chat.forEach(m=>{
+if(m.to&&m.to!==myId)return;
+if(m.maf&&(!me||me.r!=="maf"))return;
+let div=document.createElement("div");div.className="msg"+(m.sys?" sys":m.maf?" maf":"");
+div.innerText=(m.sys?"":m.w+": ")+m.t;ch.appendChild(div);
+});
+ch.scrollTop=ch.scrollHeight;
+}
+}catch(e){}
+}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+async function sendChat(){
+let inp=document.getElementById("cmsg"),txt=inp.value.trim();if(!txt||!rm)return;
+let me=rm.pl.find(x=>x.id===myId);
+if(rm.st==="play"&&(!me||!me.alive))return alert("Выбывшие не могут писать в чат!");
+if(rm.st==="play"&&rm.ph==="night"&&me.r!=="maf")return alert("Ночью город спит! Писать может только Мафия.");
+inp.value="";let isMafChat=(rm.st==="play"&&rm.ph==="night"&&me.r==="maf");
+rm.chat.push({w:nk,t:txt,maf:isMafChat?1:0});if(rm.chat.length>60)rm.chat.shift();
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
+syncRoom();
+}
+loadLobby();
+</script>
+</body>
+</html>
