@@ -20,12 +20,19 @@ jobs:
           npx cap init "Мафия TayTeam" "com.tayteam.mafia" --web-dir web
           npx cap add android
           npx cap sync android
+      - name: Set Version & Sign
+        run: |
+          VER_CODE=$((10 + ${{ github.run_number }}))
+          VER_NAME="1.${{ github.run_number }}"
+          sed -i "s/versionCode 1/versionCode $VER_CODE/g" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"$VER_NAME\"/g" android/app/build.gradle
+          keytool -genkeypair -v -keystore android/tayteam.keystore -alias tayteam -keyalg RSA -keysize 2048 -validity 10000 -storepass tayteam123 -keypass tayteam123 -dname "CN=TayTeam,O=TayTeam,C=RU"
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease -Pandroid.injected.signing.store.file=$PWD/tayteam.keystore -Pandroid.injected.signing.store.password=tayteam123 -Pandroid.injected.signing.key.alias=tayteam -Pandroid.injected.signing.key.password=tayteam123
       - uses: actions/upload-artifact@v4
         with:
-          name: TayTeam-Mafia-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: TayTeam-Mafia-v1.${{ github.run_number }}
+          path: android/app/build/outputs/apk/release/app-release.apk
