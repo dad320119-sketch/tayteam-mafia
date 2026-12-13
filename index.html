@@ -8,24 +8,33 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#0f0f13;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:12px;overflow-x:hidden}
 .c{background:#191922;border-radius:16px;padding:16px;width:100%;max-width:420px;text-align:center;border:1px solid #2a2a38}
-.tnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}
-.coin{background:#252532;padding:6px 11px;border-radius:10px;font-weight:bold;color:#ffd54f;font-size:13px;border:1px solid #3a3a4d}
-.sbtn{background:#ff5252;color:#fff;border:none;padding:6px 11px;border-radius:10px;font-weight:bold;font-size:12px}
-.obtn{background:#333;color:#ff8a80;border:none;padding:6px 10px;border-radius:10px;font-weight:bold;font-size:12px}
-h1{font-size:23px;margin-bottom:3px;color:#ff5252;letter-spacing:1px}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:5px;flex-wrap:wrap}
+.coin{background:#252532;padding:5px 10px;border-radius:10px;font-weight:bold;color:#ffd54f;font-size:13px;border:1px solid #3a3a4d}
+.nbtn{background:#252532;color:#eee;border:1px solid #444;padding:5px 9px;border-radius:9px;font-size:11px;font-weight:bold}
+.nbtn.shp{background:#ff5252;color:#fff;border:none}
+.nbtn.top{background:#ffd54f;color:#000;border:none}
+.nbtn.adm{background:#7c4dff;color:#fff;border:none}
+.nbtn.out{background:#333;color:#ff8a80;border:none}
+h1{font-size:22px;margin-bottom:3px;color:#ff5252;letter-spacing:1px}
 .sub{font-size:12px;color:#888;margin-bottom:11px}
-input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#242430;color:#fff;font-size:15px;margin-bottom:9px;text-align:center}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#242430;color:#fff;font-size:14px;margin-bottom:9px;text-align:center}
 .r{display:flex;gap:8px;margin-bottom:9px}
 .t{flex:1;padding:9px;border-radius:10px;border:1px solid #333;background:#242430;color:#aaa;font-size:12px;font-weight:bold}
 .t.a{border-color:#ff5252;background:rgba(255,82,82,.15);color:#ff5252}
 .b{width:100%;padding:13px;border-radius:10px;border:none;background:#ff5252;color:#fff;font-weight:bold;font-size:15px;margin-bottom:9px}
+.cfg{background:#22222e;border:1px solid #333;border-radius:12px;padding:10px;margin-bottom:9px;text-align:left;font-size:12px}
+.cfg label{display:inline-flex;align-items:center;gap:5px;margin:4px 8px 4px 0;color:#ddd}
+.cfg input[type=checkbox]{width:auto;margin:0}
 .lb{margin-top:8px;border-top:1px solid #2d2d3d;padding-top:9px;text-align:left}
 .lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:13px;font-weight:bold;color:#ffd54f}
 .rb{background:#2d2d3d;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-size:11px}
-.ri{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:9px 11px;border-radius:10px;margin-bottom:7px;font-size:13px;font-weight:bold}
+.ri{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:8px 10px;border-radius:10px;margin-bottom:7px;font-size:13px;font-weight:bold;gap:8px}
 .jm{background:#00e676;color:#000;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;font-size:12px}
 .em{font-size:13px;color:#777;text-align:center;padding:8px 0}
-#mn,#sh,#gm{display:none}
+#mn,#sh,#gm,#ldp,#prf,#adm{display:none}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff5252,#7c4dff);color:#fff;font-weight:bold;font-size:15px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:1px solid #444}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:76px;height:76px;font-size:32px;margin:0 auto 10px}
 .si{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:10px;border-radius:10px;margin-bottom:8px;text-align:left;gap:8px}
 .sb{background:#ffd54f;color:#000;border:none;padding:7px 11px;border-radius:8px;font-weight:bold;font-size:12px;white-space:nowrap}
 .hbar{display:flex;justify-content:space-between;align-items:center;background:#22222e;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:12px;gap:4px}
@@ -37,23 +46,31 @@ input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;backgroun
 .phase{font-size:14px;font-weight:bold;padding:8px;border-radius:10px;margin-bottom:8px;background:#22222e;color:#00e676}
 .phase.night{background:#121326;color:#7c4dff;border:1px solid #311b92}
 .plist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.pcard{background:#22222e;border:1px solid #333;border-radius:10px;padding:8px;text-align:left;font-size:12px}
-.pcard.dead{opacity:.45;text-decoration:line-through;border-color:#555}
+.pcard{background:#22222e;border:1px solid #333;border-radius:10px;padding:7px;text-align:left;font-size:12px}
+.pcard.dead{opacity:.48;border-color:#555}
 .pcard.sel{border-color:#ff5252;background:rgba(255,82,82,.15)}
+.prow{display:flex;align-items:center;gap:6px}
 .abtn{width:100%;margin-top:5px;padding:5px;border:none;border-radius:6px;background:#ff5252;color:#fff;font-weight:bold;font-size:11px}
 .perks{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;justify-content:center}
 .pkb{background:#252532;border:1px solid #444;color:#ffd54f;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:bold}
 .pkb.act{border-color:#00e676;background:rgba(0,230,118,.18);color:#00e676}
-.chat{background:#14141c;border:1px solid #2a2a38;border-radius:10px;height:135px;overflow-y:auto;padding:8px;text-align:left;font-size:12px;margin-bottom:7px;display:flex;flex-direction:column;gap:4px}
+.chat{background:#14141c;border:1px solid #2a2a38;border-radius:10px;height:130px;overflow-y:auto;padding:8px;text-align:left;font-size:12px;margin-bottom:7px;display:flex;flex-direction:column;gap:4px}
 .msg{background:#22222e;padding:5px 8px;border-radius:8px;word-break:break-word}
 .msg.sys{background:rgba(255,213,79,.12);color:#ffd54f;font-weight:bold;text-align:center}
 .msg.maf{background:rgba(255,82,82,.15);border-left:3px solid #ff5252}
+.msg.gho{background:rgba(124,77,255,.15);border-left:3px solid #7c4dff;color:#d1c4e9}
 .crow{display:flex;gap:6px}
 .crow input{margin-bottom:0;text-align:left;padding:9px;font-size:13px}
 .crow button{background:#00e676;color:#000;border:none;padding:0 14px;border-radius:10px;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#191922;border:1px solid #3a3a4d;border-radius:16px;padding:18px;width:100%;max-width:360px;text-align:center;position:relative}
+.xbtn{position:absolute;top:10px;right:12px;background:#333;color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="modal" id="lwMod"><div class="mbox"><button class="xbtn" onclick="closeLW()">✖</button><h3 style="color:#ff5252;margin-bottom:6px">💀 ВАС УБИЛА МАФИЯ!</h3><div style="font-size:12px;color:#ccc;margin-bottom:10px">У вас есть <b id="lwSec">20</b>с на последнее слово для города:</div><input id="lwInp" placeholder="Напишите последнее слово..." maxlength="100"><button class="b" onclick="sendLW()">Отправить городу</button></div></div>
+<div class="modal" id="actMod"><div class="mbox"><button class="xbtn" onclick="closeAct()">✖</button><div id="actHead" style="margin-bottom:12px;font-weight:bold"></div><button class="b" style="background:#2979ff" onclick="viewTargetProf()">👤 Профиль игрока</button><button class="b" style="background:#ff9800;color:#000" onclick="reportTarget()">⚠️ Пожаловаться</button></div></div>
+<div class="modal" id="viewMod"><div class="mbox"><button class="xbtn" onclick="document.getElementById('viewMod').style.display='none'">✖</button><div id="vBody"></div></div></div>
 <div class="c" id="auth">
 <h1>МАФИЯ TAYTEAM</h1>
 <div class="sub">Аккаунт игрока</div>
@@ -64,33 +81,40 @@ input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;backgroun
 <button class="b" id="aBtn" onclick="doAuth()">Войти в аккаунт</button>
 </div>
 <div class="c" id="mn">
-<div class="tnav"><div class="coin">🪙 <span id="c1">100</span></div><div style="display:flex;gap:5px"><button class="sbtn" onclick="openShop()">🛒 Способности</button><button class="obtn" onclick="logout()">🚪</button></div></div>
+<div class="tnav"><div class="coin">🪙 <span id="c1">100</span></div><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="nbtn" onclick="openMyProf()">👤 Профиль</button><button class="nbtn top" onclick="openTop()">🏆 Топ</button><button class="nbtn shp" onclick="openShop()">🛒</button><button class="nbtn adm" id="admBtn" style="display:none" onclick="openAdmin()">🛡️</button><button class="nbtn out" onclick="logout()">🚪</button></div></div>
 <h1 id="dispTitle">МАФИЯ TAYTEAM</h1>
-<div class="sub">Клубная арена 4–15 игроков</div>
-<div class="r">
-<button class="t a" id="b1" onclick="sp(1)">Публичная</button>
-<button class="t" id="b0" onclick="sp(0)">Частная (код)</button>
+<div class="sub" id="devBadge">Клубная арена 4–15 игроков</div>
+<div class="r"><button class="t a" id="b1" onclick="sp(1)">Публичная</button><button class="t" id="b0" onclick="sp(0)">Частная (код)</button></div>
+<div class="cfg">
+<div style="color:#ffd54f;font-weight:bold;margin-bottom:4px">Настройки стола:</div>
+<label><input type="checkbox" id="cLov" checked> Любовница</label>
+<label><input type="checkbox" id="cCom" checked> Комиссар</label>
+<label><input type="checkbox" id="cDoc" checked> Доктор</label>
+<label><input type="checkbox" id="cMan" checked> Маньяк</label>
+<div style="display:flex;gap:6px;margin-top:6px">
+<select id="tDay" style="margin:0;padding:6px;font-size:12px"><option value="40">День: 40с</option><option value="55" selected>День: 55с</option><option value="80">День: 80с</option></select>
+<select id="tNight" style="margin:0;padding:6px;font-size:12px"><option value="25">Ночь: 25с</option><option value="35" selected>Ночь: 35с</option><option value="50">Ночь: 50с</option></select>
+</div>
 </div>
 <button class="b" id="bc" onclick="createRoom()">Создать стол</button>
 <div class="lb">
 <div class="lh"><span>ОТКРЫТЫЕ СТОЛЫ</span><button class="rb" onclick="loadLobby()">Обновить</button></div>
 <div id="ll"><div class="em">Загрузка...</div></div>
 </div>
-<div style="margin-top:8px;display:flex;gap:6px">
-<input id="ci" placeholder="Код комнаты" style="margin:0">
-<button class="jm" style="padding:0 14px" onclick="joinRoom(document.getElementById('ci').value)">Войти</button>
+<div style="margin-top:8px;display:flex;gap:6px"><input id="ci" placeholder="Код комнаты" style="margin:0"><button class="jm" style="padding:0 14px" onclick="joinRoom(document.getElementById('ci').value)">Войти</button></div>
 </div>
-</div>
-<div class="c" id="sh">
-<div class="tnav"><div class="coin">🪙 <span id="c2">100</span></div><button class="rb" onclick="closeShop()">← Назад</button></div>
-<h2 style="margin-bottom:10px;color:#ffd54f">Магазин способностей</h2>
-<div id="slist"></div>
-</div>
+<div class="c" id="sh"><div class="tnav"><div class="coin">🪙 <span id="c2">100</span></div><button class="rb" onclick="closeBox()">← Назад</button></div><h2 style="margin-bottom:10px;color:#ffd54f">Магазин способностей</h2><div id="slist"></div></div>
+<div class="c" id="ldp"><div class="tnav"><span style="font-weight:bold;color:#ffd54f">🏆 ТАБЛИЦА ЛИДЕРОВ</span><button class="rb" onclick="closeBox()">← Назад</button></div><div id="tlist"><div class="em">Загрузка...</div></div></div>
+<div class="c" id="prf"><div class="tnav"><span style="font-weight:bold;color:#ffd54f">👤 МОЙ ПРОФИЛЬ</span><button class="rb" onclick="closeBox()">← Назад</button></div><div id="myAv" class="av big">?</div><h3 id="pName" style="margin-bottom:4px"></h3><div id="pMeta" style="font-size:12px;color:#999;margin-bottom:12px"></div><input type="file" id="avFile" accept="image/*" style="display:none" onchange="pickAv(event)"><button class="b" style="background:#2979ff" onclick="document.getElementById('avFile').click()">📷 Загрузить аватарку</button><button class="b" style="background:#333" onclick="clearAv()">Убрать фото (оставить букву)</button></div>
+<div class="c" id="adm"><div class="tnav"><span style="font-weight:bold;color:#7c4dff">🛡️ ПАНЕЛЬ РАЗРАБОТЧИКА</span><button class="rb" onclick="closeBox()">← Назад</button></div><div id="repList"><div class="em">Загрузка жалоб...</div></div></div>
 <div class="c" id="gm">
 <div class="hbar"><span id="pcnt">1/15</span><span class="rcd" id="rcd">----</span><button class="ex" onclick="leaveGame()">Выйти</button></div>
 <div class="rolebox"><div class="rtitle" id="rtitle">Ожидание игроков...</div><div class="rdesc" id="rdesc">Сбор за столом</div></div>
 <div class="phase" id="phbar">Сбор игроков: 250с</div>
-<button class="b" id="startBtn" style="display:none;background:#00e676;color:#000" onclick="startGame()">Начать сейчас</button>
+<div style="display:flex;gap:6px;margin-bottom:8px">
+<button class="b" id="startBtn" style="display:none;background:#00e676;color:#000;margin:0" onclick="startGame()">Начать сейчас</button>
+<button class="b" id="addTimeBtn" style="display:none;background:#7c4dff;margin:0;font-size:12px" onclick="addWaitTime()">⏳ +100с к сбору (1 раз)</button>
+</div>
 <div class="perks" id="pkbar" style="display:none"></div>
 <div class="plist" id="plist"></div>
 <div class="chat" id="chat"></div>
@@ -98,14 +122,19 @@ input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;backgroun
 </div>
 <script>
 const K="$2a$10$HCiVfHbQ6Xos3ulpcq8UjObbt2UDTEKY04h2AuKpIjnT8TxZ0.Jdm",U="https://"+"api.jsonbin.io"+"/v3/b";
-const ROLES={maf:"Мафия 🔫",lov:"Любовница 💋",com:"Комиссар 🕵️",doc:"Доктор 💉",cit:"Мирный житель 🧑"};
-const RDESC={maf:"Ночью устраняйте мирных. Мафия видит своих.",lov:"Ночью блокируйте игрока — он пропустит ход и суд.",com:"Ночью проверяйте игрока, чтобы узнать его роль.",doc:"Ночью лечите игрока от выстрела мафии.",cit:"Вычисляйте мафию днём и голосуйте на суде."};
-const SHOP=[{id:"vest",n:"🛡 Бронежилет",d:"Спасёт от пули мафии ночью",p:180},{id:"dbl",n:"⚖️ Двойной голос",d:"Ваш голос днём считается за 2",p:220},{id:"scan",n:"🔍 Детектор лжи",d:"Покажет роль выбранного игрока",p:260},{id:"imm",n:"🛡️ Иммунитет",d:"Защита от казни на 1 дневном суде",p:320}];
+const ROLES={maf:"Мафия 🔫",man:"Маньяк 🔪",lov:"Любовница 💋",com:"Комиссар 🕵️",doc:"Доктор 💉",cit:"Мирный житель 🧑"};
+const RDESC={maf:"Ночью устраняйте остальных. Мафия видит своих.",man:"Одиночка против всех! Ночью убиваете 1 игрока. Победа — остаться последним.",lov:"Ночью блокируйте игрока — он пропустит ход и суд.",com:"Ночью проверяйте игрока, чтобы узнать его роль.",doc:"Ночью лечите игрока от выстрелов.",cit:"Вычисляйте мафию и маньяка днём на суде."};
+const SHOP=[{id:"vest",n:"🛡 Бронежилет",d:"Спасёт от пули ночью",p:180},{id:"dbl",n:"⚖️ Двойной голос",d:"Ваш голос днём считается за 2",p:220},{id:"scan",n:"🔍 Детектор лжи",d:"Покажет роль выбранного игрока",p:260},{id:"imm",n:"🛡️ Иммунитет",d:"Защита от казни на 1 дневном суде",p:320}];
 const BOT_N=["LeonPro","Spike_YT","Crow777","Mortis_King","BrawlerX","SandyStar","EdgarDark","ShellyWin","ColtFire","PiperPro","MaxSpeed","SurgeOp","FangKick","ChesterLuck","amber_play"];
 const BOT_CH=["Всем привет!","Кто тут мафия? 👀","Я мирный, честное слово","Подозрительно молчите...","Давайте думать логично","Не сливайте меня!","У меня плохое предчувствие","Я док, не трогайте!","Голосуем аккуратно","Кто кого проверял?"];
-let pub=1,bid="",nk="",uLogin="",uPass="",aMode=0,myId="u_"+Math.random().toString(36).slice(2,8),lid="",uid="",tm=null,rm=null,isHost=0,selTarget="",actPerk="",lastChatLen=0;
-let coins=100,inv={vest:0,dbl:0,scan:0,imm:0};
+let pub=1,bid="",nk="",uLogin="",uPass="",uAv="",aMode=0,myId="u_"+Math.random().toString(36).slice(2,8),lid="",uid="",tm=null,rm=null,isHost=0,selTarget="",actPerk="",lastChatLen=0;
+let coins=100,wins=0,inv={vest:0,dbl:0,scan:0,imm:0},targetProf=null,lwTimer=null,shownLW=0;
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function isDevUser(login,disp){return(login||"").toLowerCase()==="developer"||(disp||"").toLowerCase()==="амням"}
+function avHtml(name,av,big){
+let ch=(name||"?").trim().charAt(0).toUpperCase()||"?";
+return '<div class="av'+(big?' big':'')+'">'+(av?'<img src="'+av+'">':ch)+'</div>';
+}
 function setAuthTab(m){
 aMode=m;document.getElementById("at0").className=m===0?"t a":"t";document.getElementById("at1").className=m===1?"t a":"t";
 document.getElementById("aDisp").style.display=m===1?"block":"none";
@@ -115,23 +144,30 @@ async function getUsersBin(){
 if(uid)return uid;let s=localStorage.getItem("mf_u");if(s){uid=s;return uid}
 let r=await fetch("https://"+"api.jsonbin.io"+"/v3/c/uncategorized/bins",{headers:{"X-Master-Key":K}}),l=await r.json();
 if(Array.isArray(l)){let f=l.find(x=>x.snippetMeta&&x.snippetMeta.name==="MF_USERS");if(f){uid=f.record;localStorage.setItem("mf_u",uid);return uid}}
-let c=await fetch(U,{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":K,"X-Bin-Name":"MF_USERS","X-Bin-Private":"false"},body:JSON.stringify({u:{}})}),j=await c.json();
+let c=await fetch(U,{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":K,"X-Bin-Name":"MF_USERS","X-Bin-Private":"false"},body:JSON.stringify({u:{},rep:[]})}),j=await c.json();
 uid=j.metadata.id;localStorage.setItem("mf_u",uid);return uid;
 }
 function updCoins(add){coins=Math.max(0,coins+add);document.getElementById("c1").innerText=coins;document.getElementById("c2").innerText=coins}
 function applyUser(u){
-uLogin=u.l;nk=u.d;coins=u.g??100;inv=Object.assign({vest:0,dbl:0,scan:0,imm:0},u.inv||{});
+if(u.ban)return alert("Ваш аккаунт заблокирован разработчиком TayTeam!");
+uLogin=u.l;nk=u.d;coins=u.g??100;wins=u.w??0;uAv=u.av||"";inv=Object.assign({vest:0,dbl:0,scan:0,imm:0},u.inv||{});
 localStorage.setItem("mf_sess",JSON.stringify({l:uLogin,p:uPass}));
 document.getElementById("auth").style.display="none";document.getElementById("mn").style.display="block";
-document.getElementById("dispTitle").innerText=nk;updCoins(0);loadLobby();
+let dev=isDevUser(uLogin,nk);
+document.getElementById("dispTitle").innerText=nk+(dev?" 🛠️":"");
+document.getElementById("devBadge").innerText=dev?"Статус: Разработчик TayTeam":"Побед: "+wins+" • Арена 4–15 игроков";
+document.getElementById("admBtn").style.display=dev?"inline-block":"none";
+updCoins(0);loadLobby();
 }
 async function syncUser(){
 if(!uLogin)return;
 try{
 let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
-let db=(j.record&&j.record.u)||{};
-db[uLogin]={l:uLogin,p:uPass,d:nk,g:coins,inv:inv};
-await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify({u:db})});
+let rec=j.record||{u:{},rep:[]},db=rec.u||{};
+let old=db[uLogin]||{};
+db[uLogin]={l:uLogin,p:uPass,d:nk,g:coins,w:wins,av:uAv,inv:inv,ban:old.ban||0};
+rec.u=db;
+await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rec)});
 }catch(e){}
 }
 async function doAuth(){
@@ -141,14 +177,15 @@ if(aMode===1&&!dp)return alert("Введите ваше Имя для игрок
 btn.innerText="Проверка...";
 try{
 let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
-let db=(j.record&&j.record.u)||{};
+let rec=j.record||{u:{},rep:[]},db=rec.u||{};
 if(aMode===1){
 if(db[lg]){btn.innerText="Создать аккаунт";return alert("Этот юзернейм уже занят!")}
-uPass=pw;let nu={l:lg,p:pw,d:dp,g:100,inv:{vest:0,dbl:0,scan:0,imm:0}};
-db[lg]=nu;await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify({u:db})});
+uPass=pw;let nu={l:lg,p:pw,d:dp,g:100,w:0,av:"",inv:{vest:0,dbl:0,scan:0,imm:0},ban:0};
+db[lg]=nu;rec.u=db;await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rec)});
 applyUser(nu);
 }else{
 let exU=db[lg];if(!exU||exU.p!==pw){btn.innerText="Войти в аккаунт";return alert("Неверный юзернейм или пароль!")}
+if(exU.ban){btn.innerText="Войти в аккаунт";return alert("Ваш аккаунт заблокирован разработчиком!")}
 uPass=pw;applyUser(exU);
 }
 }catch(e){alert("Ошибка сети: "+e.message)}
@@ -157,23 +194,103 @@ btn.innerText=aMode===1?"Создать аккаунт":"Войти в акка�
 function logout(){localStorage.removeItem("mf_sess");uLogin="";uPass="";document.getElementById("mn").style.display="none";document.getElementById("auth").style.display="block"}
 (async function(){
 let s=JSON.parse(localStorage.getItem("mf_sess")||"null");
-if(s&&s.l&&s.p){try{let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json(),exU=j.record&&j.record.u&&j.record.u[s.l];if(exU&&exU.p===s.p){uPass=s.p;applyUser(exU)}}catch(e){}}
+if(s&&s.l&&s.p){try{let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json(),exU=j.record&&j.record.u&&j.record.u[s.l];if(exU&&exU.p===s.p&&!exU.ban){uPass=s.p;applyUser(exU)}}catch(e){}}
 })();
-function sp(v){pub=v;document.getElementById("b1").className=v?"t a":"t";document.getElementById("b0").className=!v?"t a":"t"}
+function closeBox(){["sh","ldp","prf","adm"].forEach(x=>document.getElementById(x).style.display="none");document.getElementById("mn").style.display="block"}
 function openShop(){document.getElementById("mn").style.display="none";document.getElementById("sh").style.display="block";renderShop()}
-function closeShop(){document.getElementById("sh").style.display="none";document.getElementById("mn").style.display="block"}
 function renderShop(){
 let el=document.getElementById("slist");el.innerHTML="";
-SHOP.forEach(s=>{
-let d=document.createElement("div");d.className="si";
-d.innerHTML='<div><b>'+s.n+'</b> (есть: '+(inv[s.id]||0)+')<div style="font-size:11px;color:#999">'+s.d+'</div></div><button class="sb" onclick="buyPerk(\''+s.id+'\','+s.p+')">'+s.p+' 🪙</button>';
+SHOP.forEach(s=>{let d=document.createElement("div");d.className="si";d.innerHTML='<div><b>'+s.n+'</b> (есть: '+(inv[s.id]||0)+')<div style="font-size:11px;color:#999">'+s.d+'</div></div><button class="sb" onclick="buyPerk(\''+s.id+'\','+s.p+')">'+s.p+' 🪙</button>';el.appendChild(d)});
+}
+function buyPerk(id,p){if(coins<p)return alert("Не хватает монет!");updCoins(-p);inv[id]=(inv[id]||0)+1;syncUser();renderShop()}
+function openMyProf(){
+document.getElementById("mn").style.display="none";document.getElementById("prf").style.display="block";
+document.getElementById("myAv").outerHTML=avHtml(nk,uAv,1).replace('class="av big"','id="myAv" class="av big"');
+document.getElementById("pName").innerText=nk+(isDevUser(uLogin,nk)?" [Разработчик]":"");
+document.getElementById("pMeta").innerText="Юзернейм: @"+uLogin+" • Побед: "+wins;
+}
+function pickAv(e){
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=ev=>{
+let img=new Image();img.onload=()=>{
+let c=document.createElement("canvas");c.width=80;c.height=80;
+c.getContext("2d").drawImage(img,0,0,80,80);
+uAv=c.toDataURL("image/jpeg",0.65);syncUser();openMyProf();
+};img.src=ev.target.result;
+};r.readAsDataURL(f);
+}
+function clearAv(){uAv="";syncUser();openMyProf()}
+async function openTop(){
+document.getElementById("mn").style.display="none";document.getElementById("ldp").style.display="block";
+let el=document.getElementById("tlist");el.innerHTML='<div class="em">Загрузка...</div>';
+try{
+let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let db=(j.record&&j.record.u)||{},arr=Object.values(db).filter(x=>!x.ban).sort((a,b)=>(b.w||0)-(a.w||0)).slice(0,25);
+if(!arr.length){el.innerHTML='<div class="em">Лидеров пока нет</div>';return}
+el.innerHTML="";arr.forEach((p,idx)=>{
+let d=document.createElement("div");d.className="ri";
+let badge=isDevUser(p.l,p.d)?' <span style="color:#7c4dff;font-size:10px">[DEV]</span>':'';
+d.innerHTML='<div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="openUserMenu(\''+p.l+'\',\''+p.d+'\')">'+avHtml(p.d,p.av,0)+'<span>#'+(idx+1)+' '+p.d+badge+'</span></div><span style="color:#00e676">'+(p.w||0)+' побед</span>';
 el.appendChild(d);
 });
+}catch(e){el.innerHTML='<div class="em">Ошибка загрузки</div>'}
 }
-function buyPerk(id,p){
-if(coins<p)return alert("Не хватает монет! Побеждай в матчах");
-updCoins(-p);inv[id]=(inv[id]||0)+1;syncUser();renderShop();
+function openUserMenu(login,disp){
+if(!login||login.startsWith("bot_"))return alert("Это бот — у него нет профиля.");
+targetProf={l:login,d:disp};
+document.getElementById("actHead").innerText="Игрок: "+disp;
+document.getElementById("actMod").style.display="flex";
 }
+function closeAct(){document.getElementById("actMod").style.display="none"}
+async function viewTargetProf(){
+closeAct();if(!targetProf)return;
+document.getElementById("viewMod").style.display="flex";
+let vb=document.getElementById("vBody");vb.innerHTML='<div class="em">Загрузка профиля...</div>';
+try{
+let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let u=(j.record&&j.record.u&&j.record.u[targetProf.l])||{d:targetProf.d,l:targetProf.l,w:0,av:""};
+let dev=isDevUser(u.l,u.d);
+let banBtn=(isDevUser(uLogin,nk)&&!dev)?'<button class="b" style="background:#ff5252;margin-top:10px" onclick="banPlayer(\''+u.l+'\',\''+u.d+'\')">'+(u.ban?'✅ Разбанить':'🔨 Забанить игрока')+'</button>':'';
+vb.innerHTML=avHtml(u.d,u.av,1)+'<h3>'+u.d+(dev?' <span style="color:#7c4dff">[Разработчик]</span>':'')+'</h3><div style="font-size:12px;color:#aaa;margin-top:6px">Побед в Мафии: '+(u.w||0)+'</div>'+(u.ban?'<div style="color:#ff5252;font-weight:bold;margin-top:6px">ЗАБАНЕН</div>':'')+banBtn;
+}catch(e){vb.innerHTML='<div class="em">Ошибка загрузки</div>'}
+}
+async function reportTarget(){
+closeAct();if(!targetProf)return;
+let rsn=prompt("Укажите причину жалобы на "+targetProf.d+":","Оскорбления / Нарушение правил");
+if(!rsn)return;
+try{
+let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let rec=j.record||{u:{},rep:[]};rec.rep=rec.rep||[];
+rec.rep.unshift({from:nk,to:targetProf.d,toL:targetProf.l,r:rsn,t:new Date().toLocaleTimeString()});
+rec.rep=rec.rep.slice(0,30);
+await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rec)});
+alert("Жалоба отправлена разработчику TayTeam!");
+}catch(e){}
+}
+async function openAdmin(){
+if(!isDevUser(uLogin,nk))return;
+document.getElementById("mn").style.display="none";document.getElementById("adm").style.display="block";
+let el=document.getElementById("repList");el.innerHTML='<div class="em">Загрузка жалоб...</div>';
+try{
+let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let reps=(j.record&&j.record.rep)||[];
+if(!reps.length){el.innerHTML='<div class="em">Жалоб пока нет</div>';return}
+el.innerHTML="";reps.forEach(x=>{
+let d=document.createElement("div");d.className="si";
+d.innerHTML='<div><b>На: '+x.to+'</b> (@'+x.toL+')<div style="font-size:11px;color:#ffd54f">Причина: '+x.r+'</div><div style="font-size:10px;color:#777">От: '+x.from+' • '+x.t+'</div></div><button class="sb" style="background:#ff5252;color:#fff" onclick="banPlayer(\''+x.toL+'\',\''+x.to+'\')">Бан</button>';
+el.appendChild(d);
+});
+}catch(e){el.innerHTML='<div class="em">Ошибка</div>'}
+}
+async function banPlayer(login,disp){
+if(!isDevUser(uLogin,nk)||!login)return;
+try{
+let id=await getUsersBin(),r=await fetch(U+"/"+id+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();
+let rec=j.record||{u:{},rep:[]};
+if(rec.u&&rec.u[login]){rec.u[login].ban=rec.u[login].ban?0:1;await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rec)});alert("Статус бана для "+disp+" изменён!");document.getElementById("viewMod").style.display="none"}
+}catch(e){}
+}
+function sp(v){pub=v;document.getElementById("b1").className=v?"t a":"t";document.getElementById("b0").className=!v?"t a":"t"}
 async function getLobby(){
 if(lid)return lid;let s=localStorage.getItem("mf_lid");if(s){lid=s;return lid}
 let r=await fetch("https://"+"api.jsonbin.io"+"/v3/c/uncategorized/bins",{headers:{"X-Master-Key":K}}),l=await r.json();
@@ -201,9 +318,10 @@ await fetch(U+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json","X
 async function createRoom(){
 document.getElementById("bc").innerText="Создание...";
 try{
-isHost=1;selTarget="";actPerk="";lastChatLen=0;
+isHost=1;selTarget="";actPerk="";lastChatLen=0;shownLW=0;
+let cfg={lov:document.getElementById("cLov").checked?1:0,com:document.getElementById("cCom").checked?1:0,doc:document.getElementById("cDoc").checked?1:0,man:document.getElementById("cMan").checked?1:0,td:parseInt(document.getElementById("tDay").value),tn:parseInt(document.getElementById("tNight").value)};
 let wEnd=Date.now()+250000;
-rm={pub:pub,st:"wait",ph:"day",rnd:0,tEnd:wEnd,b1:0,b2:0,pl:[{id:myId,n:nk,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:0}],chat:[{w:"СИСТЕМА",t:"Комната открыта! Сбор игроков (250с)...",sys:1}]};
+rm={pub:pub,st:"wait",ph:"day",rnd:0,tEnd:wEnd,ext:0,b1:0,b2:0,cfg:cfg,lw:null,pl:[{id:myId,lg:uLogin,n:nk,av:uAv,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:0}],chat:[{w:"СИСТЕМА",t:"Комната открыта! Сбор игроков (250с)...",sys:1}]};
 let r=await fetch(U,{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":K,"X-Bin-Private":"false"},body:JSON.stringify(rm)}),j=await r.json();
 if(!r.ok)throw new Error(j.message||"Ошибка");bid=j.metadata.id;if(pub)await updLobby(bid,nk,1);enterRoom();
 }catch(e){alert("Ошибка: "+e.message);document.getElementById("bc").innerText="Создать стол"}
@@ -213,8 +331,8 @@ bid=(tid||"").trim();if(!bid)return alert("Введите код!");
 try{
 let r=await fetch(U+"/"+bid+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();if(!r.ok)throw new Error("Комната не найдена");
 let d=j.record;if(d.st!=="wait")return alert("Игра уже началась или закрыта!");if(d.pl.length>=15)return alert("Стол заполнен (15/15)!");
-isHost=0;selTarget="";actPerk="";lastChatLen=0;
-d.pl.push({id:myId,n:nk,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:0});
+isHost=0;selTarget="";actPerk="";lastChatLen=0;shownLW=0;
+d.pl.push({id:myId,lg:uLogin,n:nk,av:uAv,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:0});
 d.chat.push({w:"СИСТЕМА",t:nk+" вошёл за стол!",sys:1});
 await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});
 if(d.pub)await updLobby(bid,d.pl[0].n,d.pl.length);enterRoom();
@@ -224,8 +342,15 @@ function enterRoom(){
 document.getElementById("mn").style.display="none";document.getElementById("gm").style.display="block";
 document.getElementById("rcd").innerText=pub?"ЛОББИ":bid;syncRoom();tm=setInterval(syncRoom,2000);
 }
+async function addWaitTime(){
+if(!rm||rm.st!=="wait"||rm.ext)return;
+rm.ext=1;rm.tEnd+=100000;
+rm.chat.push({w:"СИСТЕМА",t:"Создатель добавил +100 секунд к ожиданию!",sys:1});
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
+syncRoom();
+}
 async function leaveGame(){
-if(tm)clearInterval(tm);let oldId=bid;
+if(tm)clearInterval(tm);closeLW();let oldId=bid;
 if(oldId&&rm){
 try{
 let r=await fetch(U+"/"+oldId+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json(),d=j.record;
@@ -243,14 +368,17 @@ document.getElementById("gm").style.display="none";document.getElementById("mn")
 }
 async function startGame(){
 if(!rm||rm.pl.length<4)return alert("Нужно минимум 4 игрока!");
-let n=rm.pl.length,roles=[];
+let n=rm.pl.length,cfg=rm.cfg||{lov:1,com:1,doc:1,man:1,td:55,tn:35},roles=[];
 let mCnt=n>=11?3:n>=7?2:1;
 for(let i=0;i<mCnt;i++)roles.push("maf");
-roles.push("com");roles.push("doc");if(n>=5)roles.push("lov");
+if(cfg.com&&roles.length<n)roles.push("com");
+if(cfg.doc&&roles.length<n)roles.push("doc");
+if(cfg.lov&&n>=5&&roles.length<n)roles.push("lov");
+if(cfg.man&&n>=6&&roles.length<n)roles.push("man");
 while(roles.length<n)roles.push("cit");
 roles.sort(()=>Math.random()-0.5);
 rm.pl.forEach((p,i)=>{p.r=roles[i];p.alive=1;p.afk=0;p.act="";p.imm=0});
-rm.st="play";rm.ph="night";rm.rnd=1;rm.tEnd=Date.now()+35000;
+rm.st="play";rm.ph="night";rm.rnd=1;rm.tEnd=Date.now()+cfg.tn*1000;
 rm.chat.push({w:"СИСТЕМА",t:"Ночь 1 наступила! Город засыпает...",sys:1});
 await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
 if(rm.pub)await updLobby(null,null,0,bid);syncRoom();
@@ -259,168 +387,128 @@ function renderPerks(me){
 let el=document.getElementById("pkbar");
 if(!me||!me.alive||rm.st!=="play"){el.style.display="none";return}
 el.style.display="flex";el.innerHTML="";
-SHOP.forEach(s=>{
-let cnt=inv[s.id]||0;
-if(cnt>0){
-let isOn=(s.id==="vest"&&me.vest)||(s.id==="imm"&&me.imm)||(actPerk===s.id);
-let b=document.createElement("button");b.className="pkb"+(isOn?" act":"");
-b.innerText=s.n+" ("+cnt+")";b.onclick=()=>usePerk(s.id);el.appendChild(b);
-}
-});
+SHOP.forEach(s=>{let cnt=inv[s.id]||0;if(cnt>0){let isOn=(s.id==="vest"&&me.vest)||(s.id==="imm"&&me.imm)||(actPerk===s.id);let b=document.createElement("button");b.className="pkb"+(isOn?" act":"");b.innerText=s.n+" ("+cnt+")";b.onclick=()=>usePerk(s.id);el.appendChild(b)}});
 }
 async function usePerk(id){
 let me=rm.pl.find(x=>x.id===myId);if(!me||!me.alive)return;
-if(id==="vest"){
-if(me.vest)return alert("Бронежилет уже надет!");
-inv.vest--;me.vest=1;syncUser();
-await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
-alert("🛡 Бронежилет надет! Он спасёт от ночного выстрела.");syncRoom();
-}else if(id==="imm"){
-if(rm.ph!=="day")return alert("Иммунитет можно включить только Днём на голосовании!");
-if(me.imm)return alert("Иммунитет на этот суд уже активирован!");
-inv.imm--;me.imm=1;syncUser();
-rm.chat.push({w:"СИСТЕМА",t:nk+" активировал Иммунитет на этом суде!",sys:1});
-await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
-syncRoom();
-}else if(id==="dbl"){
-if(rm.ph!=="day")return alert("Двойной голос работает только Днём!");
-actPerk=(actPerk==="dbl"?"":"dbl");renderPerks(me);
-}else if(id==="scan"){
-actPerk=(actPerk==="scan"?"":"scan");
-if(actPerk==="scan")alert("Нажмите «Выбрать» на любом игроке, чтобы просканировать его роль!");
-renderPerks(me);
-}
+if(id==="vest"){if(me.vest)return alert("Бронежилет уже надет!");inv.vest--;me.vest=1;syncUser();await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});alert("🛡 Бронежилет надет!");syncRoom()}
+else if(id==="imm"){if(rm.ph!=="day")return alert("Иммунитет работает только Днём!");if(me.imm)return alert("Иммунитет уже включён!");inv.imm--;me.imm=1;syncUser();rm.chat.push({w:"СИСТЕМА",t:nk+" активировал Иммунитет!",sys:1});await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});syncRoom()}
+else if(id==="dbl"){if(rm.ph!=="day")return alert("Двойной голос работает только Днём!");actPerk=(actPerk==="dbl"?"":"dbl");renderPerks(me)}
+else if(id==="scan"){actPerk=(actPerk==="scan"?"":"scan");if(actPerk==="scan")alert("Нажмите «Выбрать» на любом игроке!");renderPerks(me)}
 }
 async function doAction(tid){
 let me=rm.pl.find(x=>x.id===myId);if(!me||!me.alive||rm.st!=="play")return;
-if(actPerk==="scan"){
-let t=rm.pl.find(x=>x.id===tid);if(!t)return;
-inv.scan--;actPerk="";syncUser();
-alert("🔍 Детектор лжи: "+t.n+" — "+ROLES[t.r]);renderPerks(me);return;
-}
+if(actPerk==="scan"){let t=rm.pl.find(x=>x.id===tid);if(!t)return;inv.scan--;actPerk="";syncUser();alert("🔍 Детектор лжи: "+t.n+" — "+ROLES[t.r]);renderPerks(me);return}
 if(rm.ph==="night"&&me.r==="cit")return;
 if(rm.ph==="night"&&me.r==="doc"&&tid===myId&&me.healSelf)return alert("Себя можно лечить только 1 раз за игру!");
 if(rm.ph==="night"&&me.r==="doc"&&tid===myId)me.healSelf=1;
 let val=(rm.ph==="day"&&actPerk==="dbl")?tid+"|2":tid;
 if(rm.ph==="day"&&actPerk==="dbl"){inv.dbl--;actPerk="";syncUser()}
 me.act=val;selTarget=tid;
-await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
-syncRoom();
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});syncRoom();
 }
 function runBotsPhase(d){
-let alive=d.pl.filter(x=>x.alive),bots=alive.filter(x=>x.bot);
-if(!bots.length)return;
-if(d.ph==="night"){
-bots.forEach(b=>{
-if(!b.act&&["maf","com","doc","lov"].includes(b.r)){
-let pool=alive.filter(x=>b.r==="maf"?x.r!=="maf":x.id!==b.id);
-if(pool.length)b.act=pool[rnd(0,pool.length-1)].id;
+let alive=d.pl.filter(x=>x.alive),bots=alive.filter(x=>x.bot);if(!bots.length)return;
+if(d.ph==="night"){bots.forEach(b=>{if(!b.act&&["maf","man","com","doc","lov"].includes(b.r)){let pool=alive.filter(x=>b.r==="maf"?x.r!=="maf":x.id!==b.id);if(pool.length)b.act=pool[rnd(0,pool.length-1)].id}})}
+else{bots.forEach(b=>{if(!b.blk&&!b.act){let pool=alive.filter(x=>x.id!==b.id);if(pool.length)b.act=pool[rnd(0,pool.length-1)].id;if(Math.random()<0.45)d.chat.push({w:b.n,t:BOT_CH[rnd(0,BOT_CH.length-1)]})}})}
 }
-});
-}else{
-bots.forEach(b=>{
-if(!b.blk&&!b.act){
-let pool=alive.filter(x=>x.id!==b.id);
-if(pool.length)b.act=pool[rnd(0,pool.length-1)].id;
-if(Math.random()<0.45){d.chat.push({w:b.n,t:BOT_CH[rnd(0,BOT_CH.length-1)]})}
+function openLW(){
+let m=document.getElementById("lwMod"),s=20;m.style.display="flex";document.getElementById("lwSec").innerText=s;
+if(lwTimer)clearInterval(lwTimer);
+lwTimer=setInterval(()=>{s--;document.getElementById("lwSec").innerText=s;if(s<=0)closeLW()},1000);
 }
-});
-}
+function closeLW(){if(lwTimer)clearInterval(lwTimer);document.getElementById("lwMod").style.display="none"}
+async function sendLW(){
+let txt=document.getElementById("lwInp").value.trim();closeLW();if(!txt||!rm)return;
+rm.chat.push({w:"📜 ПОСЛЕДНЕЕ СЛОВО ("+nk+")",t:txt,sys:1});
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});syncRoom();
 }
 async function resolvePhase(d){
-runBotsPhase(d);
-let alive=d.pl.filter(x=>x.alive);
+runBotsPhase(d);let alive=d.pl.filter(x=>x.alive),cfg=d.cfg||{td:55,tn:35};
 if(d.ph==="night"){
-alive.forEach(p=>{if(!p.bot&&["maf","com","doc","lov"].includes(p.r)&&!p.act)p.afk=(p.afk||0)+1;else if(p.act)p.afk=0});
+alive.forEach(p=>{if(!p.bot&&["maf","man","com","doc","lov"].includes(p.r)&&!p.act)p.afk=(p.afk||0)+1;else if(p.act)p.afk=0});
 alive.forEach(p=>{if(p.alive&&p.afk>=3){p.alive=0;d.chat.push({w:"СИСТЕМА",t:p.n+" кикнут за АФК!",sys:1})}});
 let lov=d.pl.find(x=>x.alive&&x.r==="lov"),blk=lov?lov.act:"";
 let com=d.pl.find(x=>x.alive&&x.r==="com");
-if(com&&com.act&&com.id!==blk){let trg=d.pl.find(x=>x.id===com.act);if(trg)d.chat.push({w:"КОМИССАР",t:"Проверка "+trg.n+": "+(trg.r==="maf"?"МАФИЯ!":"Мирный"),to:com.id})}
+if(com&&com.act&&com.id!==blk){let trg=d.pl.find(x=>x.id===com.act);if(trg)d.chat.push({w:"КОМИССАР",t:"Проверка "+trg.n+": "+(trg.r==="maf"?"МАФИЯ!":trg.r==="man"?"МАНЬЯК!":"Мирный"),to:com.id})}
 let doc=d.pl.find(x=>x.alive&&x.r==="doc"),healed=(doc&&doc.id!==blk)?doc.act:"";
-let mafs=d.pl.filter(x=>x.alive&&x.r==="maf"&&x.id!==blk&&x.act);
-let killId=mafs.length?mafs[0].act:"";
-if(killId){
-let victim=d.pl.find(x=>x.id===killId);
-if(victim&&victim.alive){
-if(victim.id===healed)d.chat.push({w:"СИСТЕМА",t:"Утро: мафия стреляла, но Доктор спас жертву!",sys:1});
-else if(victim.vest){victim.vest=0;d.chat.push({w:"СИСТЕМА",t:"Утро: пуля попала в бронежилет "+victim.n+"!",sys:1})}
-else{victim.alive=0;d.chat.push({w:"СИСТЕМА",t:"Утро: этой ночью мафия устранила "+victim.n+" ("+ROLES[victim.r]+")",sys:1})}
+let mafs=d.pl.filter(x=>x.alive&&x.r==="maf"&&x.id!==blk&&x.act),killId=mafs.length?mafs[0].act:"";
+let man=d.pl.find(x=>x.alive&&x.r==="man"&&x.id!==blk&&x.act),manKill=man?man.act:"";
+let deadNames=[];d.lw=null;
+[killId,manKill].forEach((vid,idx)=>{
+if(!vid)return;let v=d.pl.find(x=>x.id===vid);
+if(v&&v.alive){
+if(v.id===healed)d.chat.push({w:"СИСТЕМА",t:"Утро: Доктор спас "+v.n+" от смертельной атаки!",sys:1});
+else if(v.vest){v.vest=0;d.chat.push({w:"СИСТЕМА",t:"Утро: бронежилет спас "+v.n+"!",sys:1})}
+else{v.alive=0;deadNames.push(v.n+" ("+ROLES[v.r]+")");if(idx===0)d.lw={id:v.id,t:Date.now()+20000}}
 }
-}else d.chat.push({w:"СИСТЕМА",t:"Утро: ночь прошла спокойно, никто не погиб.",sys:1});
-d.pl.forEach(p=>{p.act="";p.blk=(p.id===blk?1:0)});
-d.ph="day";d.tEnd=Date.now()+55000;
+});
+if(deadNames.length)d.chat.push({w:"СИСТЕМА",t:"Утро: этой ночью погибли — "+deadNames.join(", "),sys:1});
+else d.chat.push({w:"СИСТЕМА",t:"Утро: ночь прошла спокойно, никто не погиб.",sys:1});
+d.pl.forEach(p=>{p.act="";p.blk=(p.id===blk?1:0)});d.ph="day";d.tEnd=Date.now()+cfg.td*1000;
 }else{
 alive.forEach(p=>{if(!p.bot&&!p.blk&&!p.act)p.afk=(p.afk||0)+1;else if(p.act)p.afk=0});
 alive.forEach(p=>{if(p.alive&&p.afk>=3){p.alive=0;d.chat.push({w:"СИСТЕМА",t:p.n+" кикнут за АФК!",sys:1})}});
-let votes={};
-d.pl.filter(x=>x.alive&&!x.blk&&x.act).forEach(p=>{let pts=p.act.split("|"),tid=pts[0],w=parseInt(pts[1]||"1");votes[tid]=(votes[tid]||0)+w});
+let votes={};d.pl.filter(x=>x.alive&&!x.blk&&x.act).forEach(p=>{let pts=p.act.split("|"),tid=pts[0],w=parseInt(pts[1]||"1");votes[tid]=(votes[tid]||0)+w});
 let maxV=0,outId="";for(let k in votes){if(votes[k]>maxV){maxV=votes[k];outId=k}}
 if(outId&&maxV>0){
 let outP=d.pl.find(x=>x.id===outId);
-if(outP&&outP.imm){d.chat.push({w:"СИСТЕМА",t:"Суд города: "+outP.n+" спасён Иммунитетом!",sys:1})}
-else if(outP){outP.alive=0;d.chat.push({w:"СИСТЕМА",t:"Суд города: большинством голосов казнён "+outP.n+" ("+ROLES[outP.r]+")",sys:1})}
+if(outP&&outP.imm)d.chat.push({w:"СИСТЕМА",t:"Суд города: "+outP.n+" спасён Иммунитетом!",sys:1});
+else if(outP){outP.alive=0;d.chat.push({w:"СИСТЕМА",t:"Суд города: казнён "+outP.n+" ("+ROLES[outP.r]+")",sys:1})}
 }else d.chat.push({w:"СИСТЕМА",t:"Суд города: жители никого не казнили.",sys:1});
-d.pl.forEach(p=>{p.act="";p.blk=0;p.imm=0});
-d.ph="night";d.rnd++;d.tEnd=Date.now()+35000;
+d.pl.forEach(p=>{p.act="";p.blk=0;p.imm=0});d.ph="night";d.rnd++;d.tEnd=Date.now()+cfg.tn*1000;
 d.chat.push({w:"СИСТЕМА",t:"Ночь "+d.rnd+" наступила...",sys:1});
 }
-let alMaf=d.pl.filter(x=>x.alive&&x.r==="maf").length,alCit=d.pl.filter(x=>x.alive&&x.r!=="maf").length;
-if(alMaf===0){d.st="end";d.win="cit";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МИРНЫХ ЖИТЕЛЕЙ!",sys:1})}
-else if(alMaf>=alCit){d.st="end";d.win="maf";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МАФИИ!",sys:1})}
+let al=d.pl.filter(x=>x.alive),alMaf=al.filter(x=>x.r==="maf").length,alMan=al.filter(x=>x.r==="man").length,alCit=al.filter(x=>x.r!=="maf"&&x.r!=="man").length;
+if(alMaf===0&&alMan===0){d.st="end";d.win="cit";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МИРНЫХ ЖИТЕЛЕЙ!",sys:1})}
+else if(alMan>0&&al.length<=2&&alMaf===0){d.st="end";d.win="man";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МАНЬЯКА!",sys:1})}
+else if(alMaf>=alCit+alMan&&alMan===0){d.st="end";d.win="maf";d.chat.push({w:"СИСТЕМА",t:"ПОБЕДА МАФИИ!",sys:1})}
 await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});
 }
 function spawnBot(d,slot){
-let used=d.pl.map(x=>x.n),avail=BOT_N.filter(n=>!used.includes(n));
-let bn=avail.length?avail[rnd(0,avail.length-1)]:("Player_"+rnd(10,99));
-d.pl.push({id:"bot_"+slot+"_"+Date.now(),n:bn,r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:1});
-d.chat.push({w:"СИСТЕМА",t:bn+" вошёл за стол!",sys:1});
-d.chat.push({w:bn,t:BOT_CH[rnd(0,3)]});
+let used=d.pl.map(x=>x.n),avail=BOT_N.filter(n=>!used.includes(n)),bn=avail.length?avail[rnd(0,avail.length-1)]:("Player_"+rnd(10,99));
+d.pl.push({id:"bot_"+slot+"_"+Date.now(),lg:"",n:bn,av:"",r:"",alive:1,afk:0,act:"",healSelf:0,vest:0,imm:0,bot:1});
+d.chat.push({w:"СИСТЕМА",t:bn+" вошёл за стол!",sys:1});d.chat.push({w:bn,t:BOT_CH[rnd(0,3)]});
 }
 async function syncRoom(){
 if(!bid)return;
 try{
 let r=await fetch(U+"/"+bid+"/latest",{headers:{"X-Master-Key":K}}),j=await r.json();if(!r.ok)return;
-let d=j.record;rm=d;
-if(d.pl.length&&d.pl[0].id===myId)isHost=1;
+let d=j.record;rm=d;if(d.pl.length&&d.pl[0].id===myId)isHost=1;
 document.getElementById("pcnt").innerText=d.pl.length+"/15";
 let me=d.pl.find(x=>x.id===myId);
 document.getElementById("startBtn").style.display=(isHost&&d.st==="wait"&&d.pl.length>=4)?"block":"none";
+document.getElementById("addTimeBtn").style.display=(isHost&&d.st==="wait"&&!d.ext)?"block":"none";
+if(d.lw&&d.lw.id===myId&&Date.now()<d.lw.t&&shownLW!==d.lw.t){shownLW=d.lw.t;openLW()}
 let rb=document.getElementById("rtitle"),rd=document.getElementById("rdesc"),pb=document.getElementById("phbar");
 if(d.st==="closed"){alert("Сбор окончен: не набралось 4 игрока.");leaveGame();return}
 if(d.st==="wait"){
 let rem=Math.max(0,Math.ceil((d.tEnd-Date.now())/1000));
-rb.innerText="Ожидание игроков ("+d.pl.length+"/15)";
-rd.innerText=isHost?"Автостарт через "+rem+"с (или нажмите кнопку от 4 чел.)":"Ждём игроков... старт через "+rem+"с";
+rb.innerText="Ожидание игроков ("+d.pl.length+"/15)";rd.innerText="Старт через "+rem+"с (минимум 4 чел.)";
 pb.className="phase";pb.innerText="Сбор игроков: "+rem+"с";
 if(isHost){
-let chg=0;
-if(!d.b1&&rem<=130&&d.pl.length<15){d.b1=1;spawnBot(d,1);chg=1}
-if(!d.b2&&rem<=90&&d.pl.length<15){d.b2=1;spawnBot(d,2);chg=1}
+let chg=0;if(!d.b1&&rem<=130&&d.pl.length<15){d.b1=1;spawnBot(d,1);chg=1}if(!d.b2&&rem<=90&&d.pl.length<15){d.b2=1;spawnBot(d,2);chg=1}
 if(chg){await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});if(d.pub)await updLobby(bid,d.pl[0].n,d.pl.length)}
-if(rem<=0){
-if(d.pl.length>=4){await startGame();return}
-else{d.st="closed";await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});if(d.pub)await updLobby(null,null,0,bid);alert("Время вышло! Не набралось 4 игрока.");leaveGame();return}
-}
+if(rem<=0){if(d.pl.length>=4){await startGame();return}else{d.st="closed";await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(d)});if(d.pub)await updLobby(null,null,0,bid);alert("Время вышло!");leaveGame();return}}
 }
 }else if(d.st==="play"){
-rb.innerText="Ваша роль: "+ROLES[me.r]+(me.alive?"":" (Вы выбыли)");rd.innerText=RDESC[me.r];
+rb.innerText="Ваша роль: "+ROLES[me.r]+(me.alive?"":" (👻 Призрак)");rd.innerText=me.alive?RDESC[me.r]:"Вы выбыли — доступен чат призраков";
 let rem=Math.max(0,Math.ceil((d.tEnd-Date.now())/1000));
-pb.className=d.ph==="night"?"phase night":"phase";
-pb.innerText=(d.ph==="night"?"🌙 НОЧЬ "+d.rnd:"☀️ ДЕНЬ "+d.rnd)+" • "+rem+"с";
+pb.className=d.ph==="night"?"phase night":"phase";pb.innerText=(d.ph==="night"?"🌙 НОЧЬ "+d.rnd:"☀️ ДЕНЬ "+d.rnd)+" • "+rem+"с";
 if(isHost&&rem<=0){await resolvePhase(d);return}
 }else if(d.st==="end"){
-let iWon=(d.win==="maf"&&me.r==="maf")||(d.win==="cit"&&me.r!=="maf");
-rb.innerText=d.win==="maf"?"ПОБЕДИЛА МАФИЯ!":"ПОБЕДИЛИ МИРНЫЕ!";rd.innerText=iWon?"Ваша команда победила!":"В следующий раз повезёт!";
+let iWon=(d.win==="maf"&&me.r==="maf")||(d.win==="man"&&me.r==="man")||(d.win==="cit"&&me.r!=="maf"&&me.r!=="man");
+rb.innerText=d.win==="maf"?"ПОБЕДИЛА МАФИЯ!":d.win==="man"?"ПОБЕДИЛ МАНЬЯК!":"ПОБЕДИЛИ МИРНЫЕ!";rd.innerText=iWon?"Ваша команда победила!":"В следующий раз повезёт!";
 pb.className="phase";pb.innerText="Игра окончена";
-if(!d.paid){d.paid=1;if(iWon){let g=rnd(35,60);updCoins(g);syncUser();alert("Победа! Награда: +"+g+" 🪙")}}
+if(!d.paid){d.paid=1;if(iWon){let g=rnd(35,60);updCoins(g);wins++;syncUser();alert("Победа! +"+g+" 🪙")}}
 }
 renderPerks(me);
 let plEl=document.getElementById("plist");plEl.innerHTML="";
 d.pl.forEach(p=>{
 let card=document.createElement("div");card.className="pcard"+(p.alive?"":" dead")+(selTarget===p.id?" sel":"");
 let tag=(d.st==="end"||!p.alive)?ROLES[p.r]:(me&&me.r==="maf"&&p.r==="maf"?"Союзник 🔫":"");
-let canAct=d.st==="play"&&me&&me.alive&&p.alive&&!me.blk&&(actPerk==="scan"||(d.ph==="day"&&p.id!==myId)||(d.ph==="night"&&((me.r==="maf"&&p.r!=="maf")||(me.r==="com"&&p.id!==myId)||(me.r==="doc")||(me.r==="lov"&&p.id!==myId))));
-card.innerHTML='<b>'+p.n+'</b>'+(p.id===myId?' (Вы)':'')+'<div style="font-size:10px;color:#ffd54f">'+tag+'</div>'+(canAct?'<button class="abtn" onclick="doAction(\''+p.id+'\')">'+(me.act&&me.act.startsWith(p.id)?'Выбрано ✓':'Выбрать')+'</button>':'');
+let canAct=d.st==="play"&&me&&me.alive&&p.alive&&!me.blk&&(actPerk==="scan"||(d.ph==="day"&&p.id!==myId)||(d.ph==="night"&&((me.r==="maf"&&p.r!=="maf")||(me.r==="man"&&p.id!==myId)||(me.r==="com"&&p.id!==myId)||(me.r==="doc")||(me.r==="lov"&&p.id!==myId))));
+card.innerHTML='<div class="prow"><span onclick="openUserMenu(\''+(p.lg||'')+'\',\''+p.n+'\')">'+avHtml(p.n,p.av,0)+'</span><div><b>'+p.n+'</b>'+(p.id===myId?' (Вы)':'')+'<div style="font-size:10px;color:#ffd54f">'+tag+'</div></div></div>'+(canAct?'<button class="abtn" onclick="doAction(\''+p.id+'\')">'+(me.act&&me.act.startsWith(p.id)?'Выбрано ✓':'Выбрать')+'</button>':'');
 plEl.appendChild(card);
 });
 let ch=document.getElementById("chat");
@@ -429,8 +517,9 @@ lastChatLen=d.chat.length;ch.innerHTML="";
 d.chat.forEach(m=>{
 if(m.to&&m.to!==myId)return;
 if(m.maf&&(!me||me.r!=="maf"))return;
-let div=document.createElement("div");div.className="msg"+(m.sys?" sys":m.maf?" maf":"");
-div.innerText=(m.sys?"":m.w+": ")+m.t;ch.appendChild(div);
+if(m.gho&&me&&me.alive&&d.st==="play")return;
+let div=document.createElement("div");div.className="msg"+(m.sys?" sys":m.maf?" maf":m.gho?" gho":"");
+div.innerText=(m.sys?"":m.gho?"👻 "+m.w+": ":m.w+": ")+m.t;ch.appendChild(div);
 });
 ch.scrollTop=ch.scrollHeight;
 }
@@ -439,12 +528,14 @@ ch.scrollTop=ch.scrollHeight;
 async function sendChat(){
 let inp=document.getElementById("cmsg"),txt=inp.value.trim();if(!txt||!rm)return;
 let me=rm.pl.find(x=>x.id===myId);
-if(rm.st==="play"&&(!me||!me.alive))return alert("Выбывшие не могут писать в чат!");
+if(rm.st==="play"&&me&&!me.alive){
+inp.value="";rm.chat.push({w:nk,t:txt,gho:1});if(rm.chat.length>70)rm.chat.shift();
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});syncRoom();return;
+}
 if(rm.st==="play"&&rm.ph==="night"&&me.r!=="maf")return alert("Ночью город спит! Писать может только Мафия.");
 inp.value="";let isMafChat=(rm.st==="play"&&rm.ph==="night"&&me.r==="maf");
-rm.chat.push({w:nk,t:txt,maf:isMafChat?1:0});if(rm.chat.length>60)rm.chat.shift();
-await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});
-syncRoom();
+rm.chat.push({w:nk,t:txt,maf:isMafChat?1:0});if(rm.chat.length>70)rm.chat.shift();
+await fetch(U+"/"+bid,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K},body:JSON.stringify(rm)});syncRoom();
 }
 </script>
 </body>
